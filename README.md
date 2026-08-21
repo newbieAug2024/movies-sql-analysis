@@ -15,6 +15,7 @@ This was my first end-to-end data analytics project, where I cleaned real-world 
 ## 🛠️ Tools Used
 - **SQL (SQLite)** — data cleaning & analysis
 - **DB Browser for SQLite** — query execution & database management
+- **Python (pandas, scikit-learn)** — profitability classification model
 
 ---
 
@@ -70,12 +71,37 @@ In Hollywood, it's go big or go home. Blockbuster films dominate revenue, but mi
 
 ---
 
+## 🤖 Bonus: Profitability Prediction Model
+
+Extended this project beyond SQL analysis into a simple classification model: **predicting whether a movie was profitable (revenue > budget) using pre-release metadata.**
+
+### Approach
+- Filtered to 3,229 movies with valid, non-zero budget and revenue
+- Features used: budget, popularity, runtime, vote average, vote count, genre count, release year
+- 80/20 train/test split (stratified to preserve class balance)
+- Compared Logistic Regression and Random Forest classifiers against a naive majority-class baseline
+
+### Results
+| Model | Accuracy | Precision | Recall | F1 |
+|---|---|---|---|---|
+| Naive baseline (always "profitable") | 75.5% | — | — | — |
+| Logistic Regression | 79.3% | 83.3% | 90.8% | 86.9% |
+| **Random Forest** | **81.0%** | **84.8%** | **91.2%** | **87.9%** |
+
+### Key finding
+`vote_count` and `popularity` were the strongest predictors of profitability — stronger than `budget` itself — suggesting audience engagement signals matter more than production spend when predicting commercial success.
+
+**Script:** `ml_model.py`
+
+---
+
 ## 📂 Project Structure
 ```
 movies-sql-analysis/
 │
 ├── README.md          # Project overview and findings (this file)
 ├── queries.sql        # All SQL queries used in the analysis
+├── ml_model.py         # Classification model predicting movie profitability
 └── movies.csv         # Raw dataset (from Kaggle)
 ```
 
