@@ -2,7 +2,8 @@
 Movie Profitability Prediction
 --------------------------------
 Predicts whether a movie was profitable (revenue > budget) using
-pre-release / early metadata features.
+movie metadata. Note: popularity, vote_count and vote_average are only
+known after release, so this model cannot forecast a new movie's success.
 
 Dataset: TMDB 5000 Movies (movies.csv, same dataset as the SQL analysis
 in this repo)
