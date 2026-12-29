@@ -66,6 +66,7 @@ FROM movies
 WHERE CAST(vote_average AS DECIMAL(10,2)) >= 7.5
 AND CAST(revenue AS INTEGER) < 1000000
 AND CAST(revenue AS INTEGER) > 0
+AND CAST(vote_count AS INTEGER) >= 50
 ORDER BY rating DESC
 LIMIT 10;
 
